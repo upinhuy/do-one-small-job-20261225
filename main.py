@@ -31,6 +31,13 @@ Last score: 84/100. Shift Lead: 'Now it reads like a shop that wants the parcel 
 # Line 1 is unchanged because the shift lead already called it good.
 
 
+# Output contract: the file holds ENTRY plus one trailing newline, so the
+# file is exactly one character longer than the entry itself (966 chars:
+# a 965-character entry plus the newline).
+# The read-back check below enforces that byte for byte, so a truncated
+# or double-written file fails loudly instead of shipping silently.
+
+
 def main():
     # The gate requires UTF-8 text of 1-1000 characters.
     assert 1 <= len(ENTRY) <= 1000, f"entry length {len(ENTRY)} out of range"
@@ -48,7 +55,7 @@ def main():
         written = f.read()
     assert written == ENTRY + "\n", "read-back mismatch"
     assert 1 <= len(written) <= 1000
-    print(f"Wrote {len(written)} characters to {path}")
+    print(f"Wrote {len(written)} characters to {path} (entry {len(ENTRY)} + newline)")
 
 
 if __name__ == "__main__":
